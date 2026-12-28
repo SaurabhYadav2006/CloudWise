@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CloudWise</title><link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<nav><b>CloudWise</b> <a href="/">Estimate</a> <a href="/compare">Compare</a> <a href="/rules">How we decide</a></nav>
+<p id="error" role="alert"></p>
+<form id="form" hidden>
+  <label>Scenario name <input name="name" maxlength="60"></label>
+  <label>Users <input name="users" type="number" min="0" value="500" required></label>
+  <label>Traffic template <select name="template"><option value="college-erp">College ERP</option><option value="food-delivery">Food delivery</option><option value="">Custom</option></select></label>
+  <label>Custom traffic: 24 values in req/s, comma separated <textarea name="traffic"></textarea></label>
+  <label>Storage (GB) <input name="storageGb" type="number" min="0" step="any" value="50" required></label>
+  <label>Data out (GB a month) <input name="dataOutGb" type="number" min="0" step="any" value="100" required></label>
+  <label><input name="osControl" type="checkbox"> Need OS-level control</label>
+  <label><input name="dataOnCampus" type="checkbox"> Data must stay on campus</label>
+  <label><input name="shared" type="checkbox"> Shared with other colleges</label>
+  <button value="estimate">Estimate</button> <button value="save">Save scenario</button>
+</form>
+<main id="out"></main>
+<script src="/app.js"></script>
+</body>
+</html>
